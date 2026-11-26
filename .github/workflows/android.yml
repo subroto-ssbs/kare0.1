@@ -1,0 +1,53 @@
+
+name: Build Karen Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Create Flutter project
+        run: |
+          flutter create \
+            --project-name karen_ai \
+            --org com.karenai \
+            --platforms android \
+            build_workspace
+
+      - name: Add Karen source code
+        run: |
+          cp lib/main.dart build_workspace/lib/main.dart
+
+      - name: Build APK
+        working-directory: build_workspace
+        run: |
+          flutter pub get
+          flutter build apk --release
+
+      - name: Upload Karen APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Karen-Android-APK
+          path: build_workspace/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 7
+          

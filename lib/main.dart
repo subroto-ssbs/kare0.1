@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter_tts/flutter_tts.dart';
 
 void main() {
   runApp(const KarenApp());
@@ -16,7 +17,7 @@ class KarenApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Karen AI',
+      title: 'Personal Assistant',
       theme: ThemeData.dark().copyWith(
         scaffoldBackgroundColor: bg,
         colorScheme: const ColorScheme.dark(
@@ -37,12 +38,30 @@ class KarenHome extends StatefulWidget {
 }
 
 class _KarenHomeState extends State<KarenHome> {
-  final TextEditingController controller =
-      TextEditingController();
+  final TextEditingController controller = TextEditingController();
+  final FlutterTts tts = FlutterTts();
 
   final List<Map<String, String>> messages = [];
 
   bool isChatOpen = false;
+
+  @override
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await tts.setLanguage('en-US');
+      await tts.setSpeechRate(0.45);
+      await tts.setVolume(1.0);
+      await tts.speak("Hello, Sir. I'm ready.");
+    });
+  }
+
+  void openChat() {
+    setState(() {
+      isChatOpen = true;
+    });
+  }
 
   void sendMessage() {
     final text = controller.text.trim();
@@ -68,22 +87,41 @@ class _KarenHomeState extends State<KarenHome> {
 
     if (value.contains('hello') ||
         value.contains('hi') ||
-        value.contains('হ্যালো')) {
-      return 'Hello! আমি Karen। তোমাকে কীভাবে সাহায্য করতে পারি?';
+        value.contains('হ্যালো') ||
+        value.contains('হাই')) {
+      return 'Hello, Sir! আমি তোমাকে কীভাবে সাহায্য করতে পারি?';
     }
 
     if (value.contains('name') ||
         value.contains('নাম')) {
-      return 'আমার নাম Karen। I am your personal AI assistant!';
+      return 'I am Karen, your personal AI assistant.';
     }
 
-    return 'তোমার Message পেয়েছি। আমি Karen AI-এর '
-        'Prototype। খুব শিগগিরই আমার Real AI Brain যুক্ত হবে!';
+    if (value.contains('how are you') ||
+        value.contains('কেমন আছ')) {
+      return 'আমি ভালো আছি, Sir! তোমাকে সাহায্য করতে প্রস্তুত।';
+    }
+
+    return 'তোমার Message পেয়েছি, Sir! আমি এখন Demo Mode-এ আছি। '
+        'আমার Real AI Brain পরবর্তী ধাপে যুক্ত করা হবে।';
+  }
+
+  void quickAction(String action) {
+    if (action == 'AI Chat') {
+      openChat();
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('$action feature will be added soon.'),
+        ),
+      );
+    }
   }
 
   @override
   void dispose() {
     controller.dispose();
+    tts.stop();
     super.dispose();
   }
 
@@ -125,35 +163,39 @@ class _KarenHomeState extends State<KarenHome> {
     String title,
     String subtitle,
   ) {
-    return Container(
-      padding: const EdgeInsets.all(15),
-      decoration: BoxDecoration(
-        color: panel,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: Colors.white.withOpacity(0.07),
+    return InkWell(
+      onTap: () => quickAction(title),
+      borderRadius: BorderRadius.circular(18),
+      child: Container(
+        padding: const EdgeInsets.all(15),
+        decoration: BoxDecoration(
+          color: panel,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(
+            color: Colors.white.withOpacity(0.07),
+          ),
         ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, color: blue, size: 27),
-          const SizedBox(height: 12),
-          Text(
-            title,
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, color: blue, size: 27),
+            const SizedBox(height: 12),
+            Text(
+              title,
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+              ),
             ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            subtitle,
-            style: const TextStyle(
-              color: Colors.white54,
-              fontSize: 11,
+            const SizedBox(height: 4),
+            Text(
+              subtitle,
+              style: const TextStyle(
+                color: Colors.white54,
+                fontSize: 11,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -170,7 +212,9 @@ class _KarenHomeState extends State<KarenHome> {
         padding: const EdgeInsets.all(13),
         constraints: const BoxConstraints(maxWidth: 290),
         decoration: BoxDecoration(
-          color: isUser ? const Color(0xFF174E82) : panel,
+          color: isUser
+              ? const Color(0xFF174E82)
+              : panel,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Text(message['text']!),
@@ -181,14 +225,56 @@ class _KarenHomeState extends State<KarenHome> {
   Widget chatScreen() {
     return Column(
       children: [
-        Expanded(
-          child: ListView.builder(
-            padding: const EdgeInsets.all(16),
-            itemCount: messages.length,
-            itemBuilder: (context, index) {
-              return chatBubble(messages[index]);
-            },
+        Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            children: [
+              IconButton(
+                onPressed: () {
+                  setState(() {
+                    isChatOpen = false;
+                  });
+                },
+                icon: const Icon(Icons.arrow_back),
+              ),
+              const Text(
+                'AI Chat',
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const Spacer(),
+              IconButton(
+                onPressed: () {
+                  setState(() {
+                    messages.clear();
+                  });
+                },
+                icon: const Icon(Icons.delete_outline),
+              ),
+            ],
           ),
+        ),
+        Expanded(
+          child: messages.isEmpty
+              ? const Center(
+                  child: Text(
+                    'Hello, Sir!\nHow can I help you?',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 20,
+                      color: Colors.white70,
+                    ),
+                  ),
+                )
+              : ListView.builder(
+                  padding: const EdgeInsets.all(16),
+                  itemCount: messages.length,
+                  itemBuilder: (context, index) {
+                    return chatBubble(messages[index]);
+                  },
+                ),
         ),
         Padding(
           padding: const EdgeInsets.all(12),
@@ -226,19 +312,7 @@ class _KarenHomeState extends State<KarenHome> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: bg,
-        title: const Row(
-          children: [
-            Icon(Icons.psychology, color: blue),
-            SizedBox(width: 10),
-            Text(
-              'KAREN',
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                letterSpacing: 3,
-              ),
-            ),
-          ],
-        ),
+        toolbarHeight: 20,
         actions: [
           IconButton(
             onPressed: () {},
@@ -257,7 +331,8 @@ class _KarenHomeState extends State<KarenHome> {
                     orb(),
                     const SizedBox(height: 25),
                     const Text(
-                      "Hello, I'm Karen",
+                      "Hello, Sir. I'm ready.",
+                      textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 26,
                         fontWeight: FontWeight.bold,
@@ -265,9 +340,16 @@ class _KarenHomeState extends State<KarenHome> {
                     ),
                     const SizedBox(height: 8),
                     const Text(
-                      'আমি তোমার Personal AI Assistant.',
+                      'আমি প্রস্তুত, Sir।',
                       style: TextStyle(
                         color: Colors.white70,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      'Your personal AI assistant',
+                      style: TextStyle(
+                        color: Colors.white54,
                       ),
                     ),
                     const SizedBox(height: 18),
@@ -316,11 +398,7 @@ class _KarenHomeState extends State<KarenHome> {
                       width: double.infinity,
                       height: 55,
                       child: ElevatedButton.icon(
-                        onPressed: () {
-                          setState(() {
-                            isChatOpen = true;
-                          });
-                        },
+                        onPressed: openChat,
                         icon: const Icon(Icons.chat),
                         label: const Text(
                           'START CONVERSATION',

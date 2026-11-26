@@ -38,6 +38,10 @@ jobs:
         run: |
           cp lib/main.dart build_workspace/lib/main.dart
 
+      - name: Add voice package
+        working-directory: build_workspace
+        run: flutter pub add flutter_tts
+
       - name: Build APK
         working-directory: build_workspace
         run: |

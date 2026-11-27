@@ -1,5 +1,4 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
 void main() {
@@ -92,13 +91,11 @@ class _KarenHomeState extends State<KarenHome> {
       return 'Hello, Sir! আমি তোমাকে কীভাবে সাহায্য করতে পারি?';
     }
 
-    if (value.contains('name') ||
-        value.contains('নাম')) {
+    if (value.contains('name') || value.contains('নাম')) {
       return 'I am Karen, your personal AI assistant.';
     }
 
-    if (value.contains('how are you') ||
-        value.contains('কেমন আছ')) {
+    if (value.contains('how are you') || value.contains('কেমন আছ')) {
       return 'আমি ভালো আছি, Sir! তোমাকে সাহায্য করতে প্রস্তুত।';
     }
 
@@ -204,17 +201,13 @@ class _KarenHomeState extends State<KarenHome> {
     final isUser = message['role'] == 'user';
 
     return Align(
-      alignment: isUser
-          ? Alignment.centerRight
-          : Alignment.centerLeft,
+      alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 6),
         padding: const EdgeInsets.all(13),
         constraints: const BoxConstraints(maxWidth: 290),
         decoration: BoxDecoration(
-          color: isUser
-              ? const Color(0xFF174E82)
-              : panel,
+          color: isUser ? const Color(0xFF174E82) : panel,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Text(message['text']!),
@@ -365,8 +358,7 @@ class _KarenHomeState extends State<KarenHome> {
                     GridView.count(
                       crossAxisCount: 2,
                       shrinkWrap: true,
-                      physics:
-                          const NeverScrollableScrollPhysics(),
+                      physics: const NeverScrollableScrollPhysics(),
                       crossAxisSpacing: 12,
                       mainAxisSpacing: 12,
                       childAspectRatio: 1.25,
@@ -407,8 +399,7 @@ class _KarenHomeState extends State<KarenHome> {
                           backgroundColor: blue,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
-                            borderRadius:
-                                BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(16),
                           ),
                         ),
                       ),

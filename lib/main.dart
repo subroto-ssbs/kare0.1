@@ -171,11 +171,7 @@ class _KarenHomeState extends State<KarenHome> {
     );
   }
 
-  Widget feature(
-    IconData icon,
-    String title,
-    String subtitle,
-  ) {
+  Widget feature(IconData icon, String title, String subtitle) {
     return InkWell(
       onTap: () => quickAction(title),
       borderRadius: BorderRadius.circular(18),
@@ -195,9 +191,7 @@ class _KarenHomeState extends State<KarenHome> {
             const SizedBox(height: 12),
             Text(
               title,
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 4),
             Text(
@@ -352,16 +346,12 @@ class _KarenHomeState extends State<KarenHome> {
                     const SizedBox(height: 8),
                     const Text(
                       'আমি প্রস্তুত, Sir।',
-                      style: TextStyle(
-                        color: Colors.white70,
-                      ),
+                      style: TextStyle(color: Colors.white70),
                     ),
                     const SizedBox(height: 8),
                     const Text(
                       'Your personal AI assistant',
-                      style: TextStyle(
-                        color: Colors.white54,
-                      ),
+                      style: TextStyle(color: Colors.white54),
                     ),
                     const SizedBox(height: 18),
                     const Chip(
@@ -410,9 +400,7 @@ class _KarenHomeState extends State<KarenHome> {
                       child: ElevatedButton.icon(
                         onPressed: openChat,
                         icon: const Icon(Icons.chat),
-                        label: const Text(
-                          'START CONVERSATION',
-                        ),
+                        label: const Text('START CONVERSATION'),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: blue,
                           foregroundColor: Colors.white,

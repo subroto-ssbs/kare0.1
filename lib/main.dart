@@ -318,7 +318,7 @@ final ScrollController chatScrollController = ScrollController();
     return Scaffold(
       appBar: AppBar(
         backgroundColor: bg,
-        toolbarHeight: 20,
+        toolbarHeight: 56,
         actions: [
           IconButton(
             onPressed: () {},

@@ -172,7 +172,7 @@ class _KarenHomeState extends State<KarenHome> {
           color: panel,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color: Colors.withValues(alpha: 0.07),
+            color: Colors.white.withValues(alpha: 0.07),
           ),
         ),
         child: Column(

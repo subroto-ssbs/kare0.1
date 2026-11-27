@@ -139,12 +139,12 @@ class _KarenHomeState extends State<KarenHome> {
           ],
         ),
         border: Border.all(
-          color: blue.withOpacity(0.7),
+          color: blue.withValues(alpha: 0.7),
           width: 2,
         ),
         boxShadow: [
           BoxShadow(
-            color: blue.withOpacity(0.25),
+            color: blue.withValues(alpha: 0.25),
             blurRadius: 35,
             spreadRadius: 5,
           ),
@@ -172,7 +172,7 @@ class _KarenHomeState extends State<KarenHome> {
           color: panel,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color: Colors.white.withOpacity(0.07),
+            color: Colors.withValues(alpha: 0.07),
           ),
         ),
         child: Column(

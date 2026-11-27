@@ -26,32 +26,22 @@ jobs:
         with:
           channel: stable
 
-      - name: Create Flutter project
-        run: |
-          flutter create \
-            --project-name karen_ai \
-            --org com.karenai \
-            --platforms android \
-            build_workspace
+      - name: Install dependencies
+        run: flutter pub get
 
-      - name: Add Karen source code
-        run: |
-          cp lib/main.dart build_workspace/lib/main.dart
+      - name: Check formatting
+        run: dart format --set-exit-if-changed lib/
 
-      - name: Add voice package
-        working-directory: build_workspace
-        run: flutter pub add flutter_tts
+      - name: Analyze project
+        run: flutter analyze
 
       - name: Build APK
-        working-directory: build_workspace
-        run: |
-          flutter pub get
-          flutter build apk --release
+        run: flutter build apk --release
 
       - name: Upload Karen APK
         uses: actions/upload-artifact@v4
         with:
           name: Karen-Android-APK
-          path: build_workspace/build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 7
           

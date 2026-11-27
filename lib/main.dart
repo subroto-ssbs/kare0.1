@@ -64,7 +64,7 @@ final ScrollController chatScrollController = ScrollController();
     });
   }
 
-void sendMessage() {
+void sendMessage() {void sendMessage() {
   final text = controller.text.trim();
   if (text.isEmpty) return;
 
@@ -91,6 +91,7 @@ void sendMessage() {
       curve: Curves.easeOut,
     );
   });
+}
 }
 
   String demoReply(String text) {

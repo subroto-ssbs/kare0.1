@@ -64,33 +64,34 @@ final ScrollController chatScrollController = ScrollController();
     });
   }
 
-  void sendMessage() {
-    final text = controller.text.trim();
-    if (text.isEmpty) return;
+void sendMessage() {
+  final text = controller.text.trim();
+  if (text.isEmpty) return;
 
-    setState(() {
-      messages.add({
-        'role': 'user',
-        'text': text,
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-  if (!mounted || !chatScrollController.hasClients) return;
-
-  chatScrollController.animateTo(
-    chatScrollController.position.maxScrollExtent,
-    duration: const Duration(milliseconds: 300),
-    curve: Curves.easeOut,
-  );
-});
-      });
-
-      messages.add({
-        'role': 'karen',
-        'text': demoReply(text),
-      });
-
-      controller.clear();
+  setState(() {
+    messages.add({
+      'role': 'user',
+      'text': text,
     });
-  }
+
+    messages.add({
+      'role': 'karen',
+      'text': demoReply(text),
+    });
+
+    controller.clear();
+  });
+
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (!mounted || !chatScrollController.hasClients) return;
+
+    chatScrollController.animateTo(
+      chatScrollController.position.maxScrollExtent,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeOut,
+    );
+  });
+}
 
   String demoReply(String text) {
     final value = text.toLowerCase();

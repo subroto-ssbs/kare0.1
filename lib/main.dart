@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
@@ -109,8 +108,7 @@ class _KarenHomeState extends State<KarenHome> {
       return 'I am Karen, your personal AI assistant.';
     }
 
-    if (value.contains('how are you') ||
-        value.contains('কেমন আছ')) {
+    if (value.contains('how are you') || value.contains('কেমন আছ')) {
       return 'আমি ভালো আছি, Sir! তোমাকে সাহায্য করতে প্রস্তুত।';
     }
 
@@ -211,8 +209,7 @@ class _KarenHomeState extends State<KarenHome> {
     final isUser = message['role'] == 'user';
 
     return Align(
-      alignment:
-          isUser ? Alignment.centerRight : Alignment.centerLeft,
+      alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 6),
         padding: const EdgeInsets.all(13),

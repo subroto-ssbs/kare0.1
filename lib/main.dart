@@ -39,7 +39,9 @@ class KarenHome extends StatefulWidget {
 class _KarenHomeState extends State<KarenHome> {
   final TextEditingController controller = TextEditingController();
   final FlutterTts tts = FlutterTts();
-
+  
+final ScrollController chatScrollController = ScrollController();
+  
   final List<Map<String, String>> messages = [];
 
   bool isChatOpen = false;
@@ -70,6 +72,15 @@ class _KarenHomeState extends State<KarenHome> {
       messages.add({
         'role': 'user',
         'text': text,
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+  if (!mounted || !chatScrollController.hasClients) return;
+
+  chatScrollController.animateTo(
+    chatScrollController.position.maxScrollExtent,
+    duration: const Duration(milliseconds: 300),
+    curve: Curves.easeOut,
+  );
+});
       });
 
       messages.add({
@@ -118,6 +129,7 @@ class _KarenHomeState extends State<KarenHome> {
   @override
   void dispose() {
     controller.dispose();
+    chatScrollController.dispose();
     tts.stop();
     super.dispose();
   }
@@ -262,6 +274,7 @@ class _KarenHomeState extends State<KarenHome> {
                   ),
                 )
               : ListView.builder(
+                  controller: chatScrollController,
                   padding: const EdgeInsets.all(16),
                   itemCount: messages.length,
                   itemBuilder: (context, index) {

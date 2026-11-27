@@ -1,3 +1,4 @@
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
@@ -39,9 +40,8 @@ class KarenHome extends StatefulWidget {
 class _KarenHomeState extends State<KarenHome> {
   final TextEditingController controller = TextEditingController();
   final FlutterTts tts = FlutterTts();
-  
-final ScrollController chatScrollController = ScrollController();
-  
+  final ScrollController chatScrollController = ScrollController();
+
   final List<Map<String, String>> messages = [];
 
   bool isChatOpen = false;
@@ -64,35 +64,36 @@ final ScrollController chatScrollController = ScrollController();
     });
   }
 
-void sendMessage() {void sendMessage() {
-  final text = controller.text.trim();
-  if (text.isEmpty) return;
+  // Send message and automatically scroll to the latest message.
+  void sendMessage() {
+    final text = controller.text.trim();
 
-  setState(() {
-    messages.add({
-      'role': 'user',
-      'text': text,
+    if (text.isEmpty) return;
+
+    setState(() {
+      messages.add({
+        'role': 'user',
+        'text': text,
+      });
+
+      messages.add({
+        'role': 'karen',
+        'text': demoReply(text),
+      });
+
+      controller.clear();
     });
 
-    messages.add({
-      'role': 'karen',
-      'text': demoReply(text),
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !chatScrollController.hasClients) return;
+
+      chatScrollController.animateTo(
+        chatScrollController.position.maxScrollExtent,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOut,
+      );
     });
-
-    controller.clear();
-  });
-
-  WidgetsBinding.instance.addPostFrameCallback((_) {
-    if (!mounted || !chatScrollController.hasClients) return;
-
-    chatScrollController.animateTo(
-      chatScrollController.position.maxScrollExtent,
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeOut,
-    );
-  });
-}
-}
+  }
 
   String demoReply(String text) {
     final value = text.toLowerCase();
@@ -108,7 +109,8 @@ void sendMessage() {void sendMessage() {
       return 'I am Karen, your personal AI assistant.';
     }
 
-    if (value.contains('how are you') || value.contains('কেমন আছ')) {
+    if (value.contains('how are you') ||
+        value.contains('কেমন আছ')) {
       return 'আমি ভালো আছি, Sir! তোমাকে সাহায্য করতে প্রস্তুত।';
     }
 
@@ -215,7 +217,8 @@ void sendMessage() {void sendMessage() {
     final isUser = message['role'] == 'user';
 
     return Align(
-      alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
+      alignment:
+          isUser ? Alignment.centerRight : Alignment.centerLeft,
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 6),
         padding: const EdgeInsets.all(13),
